@@ -1,3 +1,111 @@
 <!doctype html>
-<html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Exercício 05 | Gerador de paletas</title><link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script></head>
-<body><main class="pagina"><p class="etiqueta">MÓDULO 3 · EXERCÍCIO 05</p><header><div><h1>Paleta do dia</h1><p>Gera novas combinações e escolhe a cor que mais te inspira.</p></div><button type="button" id="gerar">Gerar paleta</button></header><section class="destaque" id="destaque" aria-live="polite"><span>Cor selecionada</span><strong id="cor-selecionada">#1E3A5F</strong><p>Seleciona um cartão para alterar este destaque.</p></section><section id="paleta" class="paleta" aria-label="Cores da paleta"></section><p class="nota">Cada cor é criada dinamicamente com JavaScript.</p></main></body></html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ex05 · Number Analyzer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+      header,
+      footer {
+        padding: 1rem max(1rem, calc((100% - 850px) / 2));
+        background: #17365d;
+        color: white;
+      }
+      main {
+        max-width: 850px;
+        margin: 2rem auto;
+        padding: 1rem;
+      }
+      button {
+        padding: 0.55rem 0.85rem;
+        border: 0;
+        border-radius: 6px;
+        background: #1769aa;
+        color: white;
+        cursor: pointer;
+      }
+      input,
+      select {
+        padding: 0.55rem;
+        border: 1px solid #aebbd0;
+        border-radius: 5px;
+      }
+      label {
+        display: inline-grid;
+        gap: 0.4rem;
+        margin: 0.5rem;
+      }
+      pre,
+      article {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccd5e1;
+        padding: 0.55rem;
+        text-align: left;
+      }
+      #products article {
+        margin: 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Módulo 3 · Exercício 05</p>
+      <h1>Number Analyzer</h1>
+    </header>
+    <main>
+      <label>Números <input id="numbers" value="-3, 4, 8, 11, 0" /></label
+      ><button id="run">Analisar</button>
+      <pre id="out"></pre>
+    </main>
+    <footer>Programação Web · M3</footer>
+    <script>
+      document.querySelector("#run").addEventListener("click", () => {
+        const a = document
+          .querySelector("#numbers")
+          .value.split(",")
+          .map(Number)
+          .filter(Number.isFinite);
+        if (!a.length) {
+          document.querySelector("#out").textContent =
+            "Adiciona números válidos.";
+          return;
+        }
+        document.querySelector("#out").textContent = JSON.stringify(
+          {
+            positives: a.filter((n) => n > 0),
+            negatives: a.filter((n) => n < 0),
+            evens: a.filter((n) => n % 2 === 0),
+            odds: a.filter((n) => Math.abs(n % 2) === 1),
+            max: Math.max(...a),
+            min: Math.min(...a),
+            average: a.reduce((x, y) => x + y, 0) / a.length,
+          },
+          null,
+          2,
+        );
+      });
+      document.querySelector("#run").click();
+    </script>
+  </body>
+</html>

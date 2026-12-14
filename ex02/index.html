@@ -1,39 +1,99 @@
 <!doctype html>
 <html lang="pt-PT">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Exercício de lista de tarefas com JavaScript e DOM.">
-    <title>Exercício 02 | Lista de tarefas</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
-</head>
-<body>
-    <main class="contentor">
-        <p class="etiqueta">Módulo 3 · Exercício 02</p>
-        <h1>Lista de tarefas</h1>
-        <p class="introducao">Adiciona uma tarefa, marca-a como concluída ou elimina-a quando já não for necessária.</p>
-
-        <section class="cartao" aria-labelledby="titulo-nova-tarefa">
-            <h2 id="titulo-nova-tarefa">Nova tarefa</h2>
-            <form id="formulario-tarefa" novalidate>
-                <label for="texto-tarefa">Descrição</label>
-                <div class="linha-formulario">
-                    <input type="text" id="texto-tarefa" name="texto-tarefa" maxlength="100" placeholder="Ex.: Rever apontamentos" required>
-                    <button type="submit">Adicionar</button>
-                </div>
-                <p id="erro" class="erro" aria-live="polite"></p>
-            </form>
-        </section>
-
-        <section class="cartao" aria-labelledby="titulo-lista">
-            <div class="cabecalho-lista">
-                <h2 id="titulo-lista">As minhas tarefas</h2>
-                <p id="contador" aria-live="polite">0 tarefas por concluir</p>
-            </div>
-            <ul id="lista-tarefas" class="lista-tarefas"></ul>
-            <p id="estado-vazio" class="estado-vazio">Ainda não adicionaste tarefas.</p>
-        </section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ex02 · Conditions</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+      header,
+      footer {
+        padding: 1rem max(1rem, calc((100% - 850px) / 2));
+        background: #17365d;
+        color: white;
+      }
+      main {
+        max-width: 850px;
+        margin: 2rem auto;
+        padding: 1rem;
+      }
+      button {
+        padding: 0.55rem 0.85rem;
+        border: 0;
+        border-radius: 6px;
+        background: #1769aa;
+        color: white;
+        cursor: pointer;
+      }
+      input,
+      select {
+        padding: 0.55rem;
+        border: 1px solid #aebbd0;
+        border-radius: 5px;
+      }
+      label {
+        display: inline-grid;
+        gap: 0.4rem;
+        margin: 0.5rem;
+      }
+      pre,
+      article {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccd5e1;
+        padding: 0.55rem;
+        text-align: left;
+      }
+      #products article {
+        margin: 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Módulo 3 · Exercício 02</p>
+      <h1>Conditions</h1>
+    </header>
+    <main>
+      <label
+        >Nota (0–20)
+        <input id="grade" type="number" min="0" max="20" value="14" /></label
+      ><button id="check">Classificar</button>
+      <p id="out" aria-live="polite"></p>
     </main>
-</body>
+    <footer>Programação Web · M3</footer>
+    <script>
+      document.querySelector("#check").addEventListener("click", () => {
+        const n = Number(document.querySelector("#grade").value);
+        let result;
+        if (!Number.isFinite(n) || n < 0 || n > 20)
+          result = "Introduz uma nota entre 0 e 20.";
+        else if (n < 10) result = "Insuficiente";
+        else if (n < 14) result = "Suficiente";
+        else if (n < 18) result = "Bom";
+        else result = "Muito bom";
+        document.querySelector("#out").textContent = result;
+      });
+      document.querySelector("#check").click();
+    </script>
+  </body>
 </html>

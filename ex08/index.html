@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ex08 · Product Objects</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+      header,
+      footer {
+        padding: 1rem max(1rem, calc((100% - 850px) / 2));
+        background: #17365d;
+        color: white;
+      }
+      main {
+        max-width: 850px;
+        margin: 2rem auto;
+        padding: 1rem;
+      }
+      button {
+        padding: 0.55rem 0.85rem;
+        border: 0;
+        border-radius: 6px;
+        background: #1769aa;
+        color: white;
+        cursor: pointer;
+      }
+      input,
+      select {
+        padding: 0.55rem;
+        border: 1px solid #aebbd0;
+        border-radius: 5px;
+      }
+      label {
+        display: inline-grid;
+        gap: 0.4rem;
+        margin: 0.5rem;
+      }
+      pre,
+      article {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccd5e1;
+        padding: 0.55rem;
+        text-align: left;
+      }
+      #products article {
+        margin: 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Módulo 3 · Exercício 08</p>
+      <h1>Product Objects</h1>
+    </header>
+    <main>
+      <label
+        >Pesquisar <input id="query" placeholder="Nome ou categoria" /></label
+      ><label
+        >Ordenar
+        <select id="sort">
+          <option value="name">Nome</option>
+          <option value="price">Preço</option>
+        </select></label
+      >
+      <div id="products"></div>
+    </main>
+    <footer>Programação Web · M3</footer>
+    <script>
+      const products = [
+        { name: "Caderno", price: 4.5, category: "Papelaria", available: true },
+        { name: "Caneta", price: 1.2, category: "Papelaria", available: true },
+        {
+          name: "Mochila",
+          price: 32,
+          category: "Acessórios",
+          available: false,
+        },
+        { name: "Garrafa", price: 12, category: "Acessórios", available: true },
+      ];
+      function render() {
+        const q = document
+            .querySelector("#query")
+            .value.toLocaleLowerCase("pt-PT"),
+          key = document.querySelector("#sort").value;
+        const found = products
+          .filter(
+            (p) =>
+              p.available &&
+              (p.name + " " + p.category)
+                .toLocaleLowerCase("pt-PT")
+                .includes(q),
+          )
+          .sort((a, b) => (a[key] > b[key] ? 1 : -1));
+        document.querySelector("#products").replaceChildren(
+          ...found.map((p) => {
+            const el = document.createElement("article");
+            el.textContent = `${p.name} · ${p.category} · ${p.price.toFixed(2)} €`;
+            return el;
+          }),
+        );
+      }
+      document.querySelector("#query").addEventListener("input", render);
+      document.querySelector("#sort").addEventListener("change", render);
+      render();
+    </script>
+  </body>
+</html>

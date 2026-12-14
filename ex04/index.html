@@ -1,3 +1,117 @@
 <!doctype html>
-<html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Exercício 04 | Gestor de despesas</title><link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script></head>
-<body><main class="pagina"><p class="etiqueta">MÓDULO 3 · EXERCÍCIO 04</p><header><div><h1>Despesas simples</h1><p>Regista pequenos gastos e acompanha o total atual.</p></div><div class="total"><span>Total registado</span><strong id="total" aria-live="polite">0,00 €</strong></div></header><section class="cartao"><h2>Nova despesa</h2><form id="formulario" novalidate><div class="campos"><p><label for="descricao">Descrição</label><input id="descricao" maxlength="60" placeholder="Ex.: Transporte" required></p><p><label for="valor">Valor (€)</label><input id="valor" type="number" min="0.01" step="0.01" placeholder="0,00" required></p><button type="submit">Adicionar</button></div><p id="erro" class="erro" aria-live="polite"></p></form></section><section class="cartao"><div class="cabecalho-lista"><h2>Registos</h2><p id="contador" aria-live="polite">0 despesas</p></div><ul id="lista" class="lista"></ul><p id="vazio" class="vazio">Ainda não registaste nenhuma despesa.</p></section></main></body></html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ex04 · Functions</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+      header,
+      footer {
+        padding: 1rem max(1rem, calc((100% - 850px) / 2));
+        background: #17365d;
+        color: white;
+      }
+      main {
+        max-width: 850px;
+        margin: 2rem auto;
+        padding: 1rem;
+      }
+      button {
+        padding: 0.55rem 0.85rem;
+        border: 0;
+        border-radius: 6px;
+        background: #1769aa;
+        color: white;
+        cursor: pointer;
+      }
+      input,
+      select {
+        padding: 0.55rem;
+        border: 1px solid #aebbd0;
+        border-radius: 5px;
+      }
+      label {
+        display: inline-grid;
+        gap: 0.4rem;
+        margin: 0.5rem;
+      }
+      pre,
+      article {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccd5e1;
+        padding: 0.55rem;
+        text-align: left;
+      }
+      #products article {
+        margin: 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Módulo 3 · Exercício 04</p>
+      <h1>Functions</h1>
+    </header>
+    <main>
+      <label>Valores <input id="numbers" value="8, 4, 12" /></label
+      ><button id="run">Calcular</button>
+      <pre id="out"></pre>
+    </main>
+    <footer>Programação Web · M3</footer>
+    <script>
+      const math = {
+        add: (a, b) => a + b,
+        subtract: (a, b) => a - b,
+        multiply: (a, b) => a * b,
+        divide: (a, b) => (b === 0 ? "indefinido" : a / b),
+        average: (a) => a.reduce((x, y) => x + y, 0) / a.length,
+        max: (a) => Math.max(...a),
+        min: (a) => Math.min(...a),
+      };
+      document.querySelector("#run").addEventListener("click", () => {
+        const a = document
+          .querySelector("#numbers")
+          .value.split(",")
+          .map(Number)
+          .filter(Number.isFinite);
+        document.querySelector("#out").textContent = a.length
+          ? JSON.stringify(
+              {
+                sum: math.add(a[0], a[1] || 0),
+                subtract: math.subtract(a[0], a[1] || 0),
+                multiply: math.multiply(a[0], a[1] || 0),
+                divide: math.divide(a[0], a[1] || 0),
+                average: math.average(a),
+                max: math.max(a),
+                min: math.min(a),
+              },
+              null,
+              2,
+            )
+          : "Introduz números separados por vírgulas.";
+      });
+      document.querySelector("#run").click();
+    </script>
+  </body>
+</html>

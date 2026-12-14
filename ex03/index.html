@@ -1,34 +1,102 @@
 <!doctype html>
 <html lang="pt-PT">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Quiz interativo de JavaScript e DOM.">
-    <title>Exercício 03 | Quiz JavaScript e DOM</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
-</head>
-<body>
-    <main class="contentor">
-        <p class="etiqueta">Módulo 3 · Exercício 03</p>
-        <h1>Quiz JavaScript e DOM</h1>
-        <p class="introducao">Responde às perguntas e verifica o que sabes sobre manipulação do DOM.</p>
-
-        <section class="cartao" aria-labelledby="titulo-quiz">
-            <div class="cabecalho-quiz">
-                <h2 id="titulo-quiz">Pergunta <span id="numero-pergunta">1</span></h2>
-                <p id="progresso" aria-live="polite">1 de 3</p>
-            </div>
-
-            <p id="questao" class="questao"></p>
-            <div id="opcoes" class="opcoes" role="group" aria-label="Opções de resposta"></div>
-            <p id="mensagem" class="mensagem" aria-live="polite"></p>
-
-            <div class="acoes">
-                <button type="button" id="avancar" disabled>Confirmar resposta</button>
-                <button type="button" id="reiniciar" class="secundario" hidden>Recomeçar quiz</button>
-            </div>
-        </section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ex03 · Loops</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+      header,
+      footer {
+        padding: 1rem max(1rem, calc((100% - 850px) / 2));
+        background: #17365d;
+        color: white;
+      }
+      main {
+        max-width: 850px;
+        margin: 2rem auto;
+        padding: 1rem;
+      }
+      button {
+        padding: 0.55rem 0.85rem;
+        border: 0;
+        border-radius: 6px;
+        background: #1769aa;
+        color: white;
+        cursor: pointer;
+      }
+      input,
+      select {
+        padding: 0.55rem;
+        border: 1px solid #aebbd0;
+        border-radius: 5px;
+      }
+      label {
+        display: inline-grid;
+        gap: 0.4rem;
+        margin: 0.5rem;
+      }
+      pre,
+      article {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccd5e1;
+        padding: 0.55rem;
+        text-align: left;
+      }
+      #products article {
+        margin: 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Módulo 3 · Exercício 03</p>
+      <h1>Loops</h1>
+    </header>
+    <main>
+      <label
+        >Limite
+        <input id="limit" type="number" min="1" max="50" value="10" /></label
+      ><button id="run">Gerar resultados</button>
+      <pre id="out"></pre>
     </main>
-</body>
+    <footer>Programação Web · M3</footer>
+    <script>
+      document.querySelector("#run").addEventListener("click", () => {
+        const max = Math.max(
+          1,
+          Math.min(50, Number(document.querySelector("#limit").value) || 1),
+        );
+        let sum = 0;
+        const rows = [];
+        for (let i = 1; i <= max; i++) {
+          sum += i;
+          rows.push(`${i} × 2 = ${i * 2}`);
+        }
+        document.querySelector("#out").textContent =
+          `Contagem: 1…${max}\nSoma: ${sum}\nMáximo: ${max}\nTabela do 2:\n${rows.join("\n")}`;
+      });
+      document.querySelector("#run").click();
+    </script>
+  </body>
 </html>

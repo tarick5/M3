@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ex09 · Dynamic Table</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+      header,
+      footer {
+        padding: 1rem max(1rem, calc((100% - 850px) / 2));
+        background: #17365d;
+        color: white;
+      }
+      main {
+        max-width: 850px;
+        margin: 2rem auto;
+        padding: 1rem;
+      }
+      button {
+        padding: 0.55rem 0.85rem;
+        border: 0;
+        border-radius: 6px;
+        background: #1769aa;
+        color: white;
+        cursor: pointer;
+      }
+      input,
+      select {
+        padding: 0.55rem;
+        border: 1px solid #aebbd0;
+        border-radius: 5px;
+      }
+      label {
+        display: inline-grid;
+        gap: 0.4rem;
+        margin: 0.5rem;
+      }
+      pre,
+      article {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccd5e1;
+        padding: 0.55rem;
+        text-align: left;
+      }
+      #products article {
+        margin: 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Módulo 3 · Exercício 09</p>
+      <h1>Dynamic Table</h1>
+    </header>
+    <main>
+      <button id="add">Adicionar estudante</button>
+      <button id="update">Atualizar primeira nota</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Curso</th>
+            <th>Nota</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </main>
+    <footer>Programação Web · M3</footer>
+    <script>
+      let students = [
+        { name: "Ana", course: "Web", grade: 16 },
+        { name: "Rui", course: "Dados", grade: 14 },
+      ];
+      const tbody = document.querySelector("#rows");
+      function render() {
+        tbody.replaceChildren();
+        students.forEach((s, i) => {
+          const tr = document.createElement("tr");
+          for (const value of [s.name, s.course, String(s.grade)]) {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.append(td);
+          }
+          const td = document.createElement("td"),
+            button = document.createElement("button");
+          button.textContent = "Remover";
+          button.addEventListener("click", () => {
+            students.splice(i, 1);
+            render();
+          });
+          td.append(button);
+          tr.append(td);
+          tbody.append(tr);
+        });
+      }
+      document.querySelector("#add").addEventListener("click", () => {
+        students.push({ name: "Inês", course: "Design", grade: 18 });
+        render();
+      });
+      document.querySelector("#update").addEventListener("click", () => {
+        if (students.length) {
+          students[0].grade = 19;
+          render();
+        }
+      });
+      render();
+    </script>
+  </body>
+</html>

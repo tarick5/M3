@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ex10 · Shopping Cart</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: #172033;
+        background: #f3f6fb;
+      }
+      header,
+      footer {
+        padding: 1rem max(1rem, calc((100% - 850px) / 2));
+        background: #17365d;
+        color: white;
+      }
+      main {
+        max-width: 850px;
+        margin: 2rem auto;
+        padding: 1rem;
+      }
+      button {
+        padding: 0.55rem 0.85rem;
+        border: 0;
+        border-radius: 6px;
+        background: #1769aa;
+        color: white;
+        cursor: pointer;
+      }
+      input,
+      select {
+        padding: 0.55rem;
+        border: 1px solid #aebbd0;
+        border-radius: 5px;
+      }
+      label {
+        display: inline-grid;
+        gap: 0.4rem;
+        margin: 0.5rem;
+      }
+      pre,
+      article {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccd5e1;
+        padding: 0.55rem;
+        text-align: left;
+      }
+      #products article {
+        margin: 0.5rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Módulo 3 · Exercício 10</p>
+      <h1>Shopping Cart</h1>
+    </header>
+    <main>
+      <div id="catalog"></div>
+      <h2>Carrinho</h2>
+      <div id="cart"></div>
+      <p id="total"></p>
+    </main>
+    <footer>Programação Web · M3</footer>
+    <script>
+      const products = [
+        { id: 1, name: "Caderno", price: 4.5 },
+        { id: 2, name: "Mochila", price: 32 },
+        { id: 3, name: "Garrafa", price: 12 },
+      ];
+      let cart = JSON.parse(localStorage.getItem("cart") || "{}");
+      function save() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        render();
+      }
+      function render() {
+        document.querySelector("#catalog").replaceChildren(
+          ...products.map((p) => {
+            const b = document.createElement("button");
+            b.textContent = `Adicionar ${p.name} (${p.price} €)`;
+            b.onclick = () => {
+              cart[p.id] = (cart[p.id] || 0) + 1;
+              save();
+            };
+            return b;
+          }),
+        );
+        let count = 0,
+          total = 0;
+        const rows = Object.entries(cart)
+          .filter(([, q]) => q > 0)
+          .map(([id, q]) => {
+            const p = products.find((x) => x.id === Number(id));
+            if (!p) return "";
+            count += q;
+            total += q * p.price;
+            return `<p>${p.name} · ${q} × ${p.price} € <button data-minus="${id}">−</button> <button data-plus="${id}">+</button></p>`;
+          })
+          .join("");
+        document.querySelector("#cart").innerHTML =
+          rows || "<p>Carrinho vazio.</p>";
+        document.querySelector("#total").textContent =
+          `${count} produtos · Total: ${total.toFixed(2)} €`;
+        document.querySelectorAll("[data-minus]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              cart[b.dataset.minus] = Math.max(0, cart[b.dataset.minus] - 1);
+              save();
+            }),
+        );
+        document.querySelectorAll("[data-plus]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              cart[b.dataset.plus]++;
+              save();
+            }),
+        );
+      }
+      render();
+    </script>
+  </body>
+</html>
