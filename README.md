@@ -9,16 +9,24 @@ Data: **02/11/2026**
 
 ### ex01 — Painel interativo
 
-Página que recebe o nome do utilizador e atualiza uma mensagem de boas-vindas através do DOM. Inclui também um botão para alternar o tema visual, demonstrando eventos, alteração de texto, atributos ARIA e manipulação de classes CSS.
+Mensagem personalizada e alternância de tema através de eventos, texto dinâmico e classes CSS.
 
 ### ex02 — Lista de tarefas
 
-Aplicação para criar, concluir e eliminar tarefas. Os itens são criados dinamicamente com JavaScript e o contador é atualizado a cada alteração. O exercício trabalha formulários, validação, delegação de eventos e criação de elementos no DOM.
+Aplicação para criar, concluir e eliminar tarefas, com validação, criação de elementos e delegação de eventos.
 
 ### ex03 — Quiz de JavaScript e DOM
 
-Quiz de três perguntas, gerado a partir de uma estrutura de dados em JavaScript. O utilizador escolhe as respostas, avança pelas perguntas e recebe a pontuação final. Foram usados arrays, funções, eventos e atualização dinâmica da interface.
+Quiz de três perguntas criado dinamicamente a partir de uma estrutura de dados JavaScript.
+
+### ex04 — Gestor de despesas
+
+Registo de despesas com descrição e valor. A lista e o total são atualizados através do DOM sempre que uma despesa é criada ou removida.
+
+### ex05 — Gerador de paletas
+
+Gerador de seis cores aleatórias. Permite selecionar uma cor para a área de destaque e mostra o respetivo código hexadecimal.
 
 ## Como visualizar
 
-Cada exercício é autónomo. Abra o ficheiro `index.html` dentro da pasta correspondente (`ex01`, `ex02` ou `ex03`) num navegador web.
+Cada exercício é autónomo. Abra o ficheiro `index.html` dentro da pasta correspondente num navegador web.
